@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="software"><meta name="site-kind" content="software">
+  <meta name="theme-color" content="#183f36">
+  <title>橙汁供应链沙盘 · 新员工训练台</title>
+  <meta name="description" content="采购、生产、供应链、销售四部门决策，完成六轮橙汁企业经营训练。">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#workspace">跳至训练台</a>
+<aside class="sidebar">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">◒</span><span>橙汁供应链<small>经营训练沙盘</small></span></a>
+  <div class="nav-label">训练空间</div>
+  <nav aria-label="工作区">
+    <a class="nav-item active" href="#workspace"><span aria-hidden="true">▦</span> 经营决策台</a>
+    <a class="nav-item" href="#review"><span aria-hidden="true">↗</span> 经营复盘</a>
+    <a class="nav-item" href="#coach"><span aria-hidden="true">◎</span> 决策教练</a>
+  </nav>
+  <div class="sidebar-lesson"><span>本次训练目标</span><p>让四个部门的决定，<br>成为一份经营计划。</p><div class="lesson-rule"></div><small>理解交期、库存与交付的关系，<br>用整体利润检验局部决策。</small></div>
+  <div class="sidebar-bottom"><span class="status-dot"></span> 单人练习 · 原创教学模型</div>
+</aside>
+<main id="workspace">
+  <header class="topbar"><div class="breadcrumb">新员工培训 <span>/</span> 橙汁企业经营</div><div class="top-actions"><span class="mode-tag">基础训练</span><button id="restart" class="text-button" type="button">重新开局</button></div></header>
+  <div class="page-head"><div><div class="eyebrow">从部门决策到经营结果</div><h1>橙汁供应链沙盘</h1><p>你将统筹采购、生产、供应链与销售，经营一家橙汁企业。</p></div><div class="round-label"><span id="phase-label">决策阶段</span><strong id="round-number">01 <small>/ 06</small></strong></div></div>
+  <ol id="rounds" class="rounds" aria-label="六轮训练进度"></ol>
+  <div id="notice" role="status" aria-live="polite">请通过项目根目录的“启动训练台.cmd”打开 http://127.0.0.1:3000。直接打开 HTML 只能预览样式，无法进行训练。</div>
+  <section class="metrics" aria-label="经营指标">
+    <div class="metric"><span>累计投资回报率</span><strong id="roi">0.0<small>%</small></strong><small>累计利润 ÷ 期初投入</small></div>
+    <div class="metric"><span>可用现金</span><strong id="cash">¥120,000</strong><small>采购、生产与费用的资金来源</small></div>
+    <div class="metric"><span>上一轮交付率</span><strong id="service">—</strong><small id="service-note">提交首轮后查看</small></div>
+    <div class="metric"><span>库存资产</span><strong id="inventory">¥33,100</strong><small id="inventory-note">原料与成品按成本计价</small></div>
+  </section>
+  <div class="workspace-grid">
+    <div class="primary-column">
+      <section class="market-brief" aria-labelledby="event-title"><div class="brief-icon" aria-hidden="true">↗</div><div><span class="eyebrow" id="event-label">本轮市场情报</span><h2 id="event-title">开局：恢复橙汁业务</h2><p id="event-text">正在读取训练数据…</p></div></section>
+      <section class="panel decision-panel" aria-labelledby="decision-heading">
+        <div class="panel-head"><div><h2 id="decision-heading">制定本轮经营计划</h2><p>四个部门，共用一份损益表。</p></div><span class="subtle-tag">每轮代表一个经营月</span></div>
+        <div class="tabs" role="tablist" aria-label="部门决策">
+          <button role="tab" id="tab-procurement" aria-controls="procurement" aria-selected="true" type="button">01 采购</button>
+          <button role="tab" id="tab-production" aria-controls="production" aria-selected="false" tabindex="-1" type="button">02 生产</button>
+          <button role="tab" id="tab-planning" aria-controls="planning" aria-selected="false" tabindex="-1" type="button">03 供应链</button>
+          <button role="tab" id="tab-sales" aria-controls="sales" aria-selected="false" tabindex="-1" type="button">04 销售</button>
+        </div>
+        <form id="decisions">
+          <fieldset id="procurement" role="tabpanel" aria-labelledby="tab-procurement">
+            <legend class="sr-only">采购决策</legend><div class="field-intro"><h3>采购价格只是总成本的一部分。</h3><p>把到货时间与生产计划放在一起。所有采购当轮支付现金。</p></div>
+            <label for="supplier">供应商方案</label><select id="supplier" name="supplier"><option value="economy">远洋采购 · ¥3.40/升 · 2 轮交期</option><option value="balanced" selected>区域合作 · ¥4.20/升 · 1 轮交期</option><option value="agile">本地快供 · ¥5.30/升 · 当轮到货</option></select>
+            <p class="field-help" id="supplier-info">区域合作到货可靠性 97%；延误订单下一轮到货。</p>
+            <div class="field-row"><label for="orderQty">采购数量 <small>升</small></label><output id="order-value" for="orderQty">10,500</output></div><input id="orderQty" name="orderQty" type="range" min="0" max="30000" step="500" value="10500"><div class="range-scale"><span>0 升</span><span>30,000 升</span></div>
+          </fieldset>
+          <fieldset id="production" role="tabpanel" aria-labelledby="tab-production" hidden><legend class="sr-only">生产决策</legend><div class="field-intro"><h3>产能投入要有原料和订单支撑。</h3><p>当轮按预测与安全库存自动生成生产目标，实际产量受原料和产能限制。</p></div><label for="capacity">基础月产能</label><select id="capacity" name="capacity"><option value="8000">8,000 升 · 固定费用 ¥8,500</option><option value="12000" selected>12,000 升 · 固定费用 ¥10,700</option><option value="16000">16,000 升 · 固定费用 ¥12,900</option></select><label class="check-field"><input type="checkbox" id="overtime" name="overtime"><span><strong>本轮安排加班</strong><small>追加 3,000 升产能，固定加班费 ¥2,100</small></span></label><p class="field-help">每生产 1 升增加 ¥1.35 加工成本。检修先降低基础产能，再计入加班产能。</p></fieldset>
+          <fieldset id="planning" role="tabpanel" aria-labelledby="tab-planning" hidden><legend class="sr-only">供应链决策</legend><div class="field-intro"><h3>用预测连接采购、库存和生产。</h3><p>安全库存用月需求的四分之一折算一周。库存越高，占用和报废风险越大。</p></div><label for="forecast">本轮需求预测 <small>升</small></label><input id="forecast" name="forecast" type="number" min="1000" max="25000" step="100" value="10000"><div class="field-row"><label for="safetyWeeks">安全库存 <small>周</small></label><output id="safety-value" for="safetyWeeks">1.0</output></div><input id="safetyWeeks" name="safetyWeeks" type="range" min="0" max="4" step="0.5" value="1"><div class="range-scale"><span>0 周</span><span>4 周</span></div><p class="field-help">生产目标 = 预测 ×（1 + 安全周数 ÷ 4）− 现有成品。</p></fieldset>
+          <fieldset id="sales" role="tabpanel" aria-labelledby="tab-sales" hidden><legend class="sr-only">销售决策</legend><div class="field-intro"><h3>销售承诺需要全链条兑现。</h3><p>价格影响需求，促销带来额外订单。承诺更高的交付率，也意味着更高的缺货罚款。</p></div><div class="two-fields"><div><label for="price">销售单价 <small>元/升</small></label><input id="price" name="price" type="number" min="7" max="15" step="0.1" value="10"></div><div><label for="serviceTarget">服务承诺</label><select id="serviceTarget" name="service"><option value="0.9">90% · 罚款 ¥1.5/升</option><option value="0.95" selected>95% · 罚款 ¥3/升</option><option value="0.98">98% · 罚款 ¥5/升</option></select></div></div><label class="check-field"><input type="checkbox" id="promotion" name="promotion"><span><strong>本轮开展促销</strong><small>需求增加 22%，推广费用 ¥3,000</small></span></label><p class="field-help">罚款只计承诺数量与实际交付的差额；未满足需求不会结转到下一轮。</p></fieldset>
+          <div class="plan-strip"><div><span>本轮采购支出</span><strong id="plan-purchase">¥44,100</strong></div><div><span>预计可生产</span><strong id="plan-production">—</strong></div><div><span>可用产能</span><strong id="plan-capacity">—</strong></div></div>
+          <div class="submit-row"><p id="plan-note">计划按预计到货估算，延误可能影响实际产量。</p><button class="primary-button" id="submit-round" type="submit">提交决策并结算 <span aria-hidden="true">→</span></button></div>
+        </form>
+      </section>
+      <section id="review" class="panel review-panel" aria-labelledby="review-heading"><div class="panel-head"><div><h2 id="review-heading">经营结果复盘</h2><p>收入、成本、库存与现金，放在一起看。</p></div><button id="export" type="button" class="text-button" disabled>导出训练记录 ↗</button></div><div id="history" class="history-content"><div class="empty-state"><span aria-hidden="true">↗</span><h3>第一份经营报告，从一次决策开始。</h3><p>结算后查看利润趋势和每轮经营明细。</p></div></div></section>
+    </div>
+    <aside class="context-column">
+      <section id="coach" class="coach-panel"><div class="coach-head"><span class="coach-mark" aria-hidden="true">✳</span><div><h2>决策教练</h2><p>规则教练 · 建议附经营依据</p></div><span class="status-dot"></span></div><div id="insights"></div><div class="coach-questions"><span>继续讨论</span><button type="button" data-question="cash">为什么有利润，现金却减少？ ↗</button><button type="button" data-question="stock">如何避免库存过期？ ↗</button><button type="button" data-question="roi">这次训练如何计算 ROI？ ↗</button></div><p id="coach-answer" class="coach-answer" aria-live="polite" hidden></p></section>
+      <section class="stock-panel"><h2>库存与在途</h2><div class="flow-step"><span class="flow-number">01</span><div><span>原料库存</span><strong id="raw-stock">6,000 升</strong></div></div><div class="flow-step"><span class="flow-number">02</span><div><span>成品库存</span><strong id="finished-stock">1,500 升</strong></div></div><div class="flow-step"><span class="flow-number">03</span><div><span>采购在途</span><strong id="pipeline-stock">0 升</strong></div></div><div id="pipeline-detail" class="field-help"></div><p class="shelf-note">原料到货当轮起可用 3 轮，成品生产当轮起可用 2 轮；到期轮末报废，按先进先出出库。</p></section>
+    </aside>
+  </div>
+  <footer>原创供应链教学模型 · 首版 0.1 <span>固定种子 42 · 可复现经营结果 · 数据保存在当前服务内存</span></footer>
+</main>
+<dialog id="reset-dialog"><form method="dialog"><h2>重新开始六轮训练？</h2><p>当前训练将被替换。需要保留记录，请先导出。</p><div class="dialog-actions"><button value="cancel" class="text-button">保留当前训练</button><button value="restart" class="primary-button">重新开局</button></div></form></dialog>
+</body></html>

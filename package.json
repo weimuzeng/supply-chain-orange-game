@@ -1,0 +1,9 @@
+{
+  "name": "supply-chain-orange-game",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "原创橙汁供应链新员工培训沙盘与决策教练",
+  "engines": {"node": ">=22"},
+  "scripts": {"start": "node src/server.js", "dev": "node --watch src/server.js", "test": "node --test"}
+}
